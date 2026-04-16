@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+</head>
+<body>
+
+<form th:action="@{/auth/register}" th:object="${user}" method="post">
+
+    <div>
+        Username:
+        <input type="text" th:field="*{username}">
+        <p style="color:red" th:errors="*{username}"></p>
+    </div>
+
+    <div>
+        Password:
+        <input type="password" th:field="*{password}">
+        <p style="color:red" th:errors="*{password}"></p>
+    </div>
+
+    <div>
+        Confirm Password:
+        <input type="password" th:field="*{confirmPassword}">
+        <p style="color:red" th:errors="*{confirmPassword}"></p>
+    </div>
+
+    <!-- lỗi class-level -->
+    <p style="color:red"
+       th:if="${#fields.hasGlobalErrors()}"
+       th:each="err : ${#fields.globalErrors()}"
+       th:text="${err}"></p>
+
+    <button type="submit">Register</button>
+
+</form>
+
+</body>
+</html>
